@@ -1,0 +1,1117 @@
+{
+ "audit": {
+  "raw": {
+   "files": 4,
+   "nodes": 9076,
+   "mesh_nodes": 9044,
+   "draw_calls_if_all_visible": 12644,
+   "triangles_total": 2115424,
+   "issue_counts": {
+    "unbatched_instances": 4,
+    "alpha_blend_foliage": 16,
+    "single_sided_cards": 4,
+    "case_mismatch": 4,
+    "absolute_path": 4
+   },
+   "broken_texture_refs": [
+    "Moss_Rock_BaseColor",
+    "Pine_Bark_D"
+   ],
+   "seams_with_problems": 4
+  },
+  "fixed": {
+   "files": 4,
+   "nodes": 9076,
+   "mesh_nodes": 9044,
+   "draw_calls_if_all_visible": 12644,
+   "triangles_total": 2115424,
+   "issue_counts": {
+    "unbatched_instances": 4,
+    "alpha_blend_foliage": 16,
+    "single_sided_cards": 4
+   },
+   "broken_texture_refs": [],
+   "seams_with_problems": 4
+  },
+  "seams": [
+   {
+    "seam": "sector_a|sector_b",
+    "gap_m": 0.0,
+    "max_step_m": 0.023,
+    "mean_step_m": 0.004,
+    "edge_vertices": [
+     97,
+     129
+    ],
+    "unmatched_vertices": 160,
+    "verdict": "160 edge vertices with no partner (T-junctions)"
+   },
+   {
+    "seam": "sector_a|sector_c",
+    "gap_m": 0.0,
+    "max_step_m": 0.35,
+    "mean_step_m": 0.35,
+    "edge_vertices": [
+     97,
+     97
+    ],
+    "unmatched_vertices": 0,
+    "verdict": "height step up to 35 cm"
+   },
+   {
+    "seam": "sector_b|sector_d",
+    "gap_m": 0.0,
+    "max_step_m": 0.063,
+    "mean_step_m": 0.021,
+    "edge_vertices": [
+     129,
+     97
+    ],
+    "unmatched_vertices": 226,
+    "verdict": "height step up to 6 cm; 226 edge vertices with no partner (T-junctions)"
+   },
+   {
+    "seam": "sector_c|sector_d",
+    "gap_m": 0.18,
+    "max_step_m": 0.35,
+    "mean_step_m": 0.006,
+    "edge_vertices": [
+     97,
+     97
+    ],
+    "unmatched_vertices": 0,
+    "verdict": "18 cm gap; height step up to 35 cm"
+   }
+  ],
+  "files": [
+   {
+    "file": "sector_a.glb",
+    "bytes": 3116196,
+    "nodes": 2269,
+    "mesh_nodes": 2261,
+    "draw_calls_if_all_visible": 3161,
+    "triangles_total": 525272
+   },
+   {
+    "file": "sector_b.glb",
+    "bytes": 3517044,
+    "nodes": 2269,
+    "mesh_nodes": 2261,
+    "draw_calls_if_all_visible": 3161,
+    "triangles_total": 539608
+   },
+   {
+    "file": "sector_c.glb",
+    "bytes": 3114364,
+    "nodes": 2269,
+    "mesh_nodes": 2261,
+    "draw_calls_if_all_visible": 3161,
+    "triangles_total": 525272
+   },
+   {
+    "file": "sector_d.glb",
+    "bytes": 3111656,
+    "nodes": 2269,
+    "mesh_nodes": 2261,
+    "draw_calls_if_all_visible": 3161,
+    "triangles_total": 525272
+   }
+  ]
+ },
+ "textures": {
+  "references": 32,
+  "unique_files": 8,
+  "fixed_refs": [
+   "Moss_Rock_BaseColor: C:/Users/artist/Documents/ForestPack/Textures/Moss_Rock_BaseColor.png",
+   "Pine_Bark_D: textures/Pine_Bark_D.PNG"
+  ]
+ },
+ "build": {
+  "batch_ms": 123,
+  "batching": {
+   "by_kind": {
+    "bush": 1999,
+    "fern": 2799,
+    "log": 160,
+    "rock": 480,
+    "tree": 3600
+   },
+   "cell_m": 48.0,
+   "instances": 9038,
+   "multimeshes": 508,
+   "visibility_end_m": {
+    "bush": 85.0,
+    "fern": 45.0,
+    "log": 160.0,
+    "rock": 240.0
+   }
+  },
+  "cabin_xform": [
+   60.0,
+   9.02990081787109,
+   -68.0
+  ],
+  "collider_ms": 239,
+  "colliders": {
+   "bodies": 132,
+   "heightmap_samples": 148996,
+   "logs": 160,
+   "rocks": 480,
+   "terrain_heightmaps": 4,
+   "trunk_shapes": {
+    "SM_Birch_01": [
+     0.16,
+     12.0
+    ],
+    "SM_Pine_01": [
+     0.22,
+     14.0
+    ],
+    "SM_Spruce_01": [
+     0.26,
+     16.0
+    ]
+   },
+   "trunks": 3600
+  },
+  "heightfield": {
+   "origin": [
+    -192,
+    -192
+   ],
+   "samples": [
+    385,
+    385
+   ],
+   "spacing_m": 1.0,
+   "uncovered_samples_filled": 0
+  },
+  "heightfield_ms": 252,
+  "import": {
+   "mesh_copies_after": 8,
+   "mesh_copies_before": 32,
+   "mesh_library": {
+    "SM_Birch_01": {
+     "surfaces": 2
+    },
+    "SM_Bush_01": {
+     "surfaces": 1
+    },
+    "SM_Fern_01": {
+     "surfaces": 1
+    },
+    "SM_Log_01": {
+     "surfaces": 1
+    },
+    "SM_Pine_01": {
+     "surfaces": 2
+    },
+    "SM_Rock_01": {
+     "surfaces": 1
+    },
+    "SM_Rock_02": {
+     "surfaces": 1
+    },
+    "SM_Spruce_01": {
+     "surfaces": 2
+    }
+   },
+   "post_import": [
+    {
+     "materials_changed": [
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_BirchLeaves"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42",
+        "single-sided -> double-sided"
+       ],
+       "material": "M_PineNeedles"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Bush"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Fern"
+      }
+     ],
+     "sector": "a"
+    },
+    {
+     "materials_changed": [
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42",
+        "single-sided -> double-sided"
+       ],
+       "material": "M_PineNeedles"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_BirchLeaves"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Bush"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Fern"
+      }
+     ],
+     "sector": "b"
+    },
+    {
+     "materials_changed": [
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42",
+        "single-sided -> double-sided"
+       ],
+       "material": "M_PineNeedles"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_BirchLeaves"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Bush"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Fern"
+      }
+     ],
+     "sector": "c"
+    },
+    {
+     "materials_changed": [
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42",
+        "single-sided -> double-sided"
+       ],
+       "material": "M_PineNeedles"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_BirchLeaves"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Bush"
+      },
+      {
+       "changes": [
+        "transparency 4 -> alpha scissor 0.42"
+       ],
+       "material": "M_Fern"
+      }
+     ],
+     "sector": "d"
+    }
+   ],
+   "props": {
+    "bush": 2000,
+    "fern": 2800,
+    "log": 160,
+    "rock": 480,
+    "tree": 3600
+   }
+  },
+  "load_ms": 301,
+  "nav_ms": 940,
+  "navigation": {
+   "border_size_m": 2.0,
+   "edge_connections": 58,
+   "map_ready_ms": 376,
+   "parse_ms": 66,
+   "regions": [
+    {
+     "bake_ms": 207,
+     "polygons": 4613,
+     "sector": "a",
+     "vertices": 2958
+    },
+    {
+     "bake_ms": 211,
+     "polygons": 4380,
+     "sector": "b",
+     "vertices": 2735
+    },
+    {
+     "bake_ms": 233,
+     "polygons": 4586,
+     "sector": "c",
+     "vertices": 2909
+    },
+    {
+     "bake_ms": 206,
+     "polygons": 4586,
+     "sector": "d",
+     "vertices": 2905
+    }
+   ],
+   "trunks_carved": false
+  },
+  "place_ms": 8900,
+  "placement": {
+   "new": {
+    "cabin": [
+     60.0,
+     9.03,
+     -68.0
+    ],
+    "foundation_exposed_m": 0.03,
+    "ground_under_cabin_m": [
+     9.0,
+     9.0
+    ],
+    "player_spawn": [
+     72.0,
+     8.99990081787109,
+     -75.0
+    ],
+    "props_removed_for_cabin": {
+     "bush": 1,
+     "fern": 1
+    },
+    "search_ms": 8892,
+    "sites_evaluated": 5005
+   },
+   "old": {
+    "cabin_floor_y": 0.0,
+    "ground_under_cabin_m": [
+     8.23,
+     9.03
+    ],
+    "note": "Old level had flat ground at y=0; positive offsets mean the ground is above the old position (buried).",
+    "player_ground_offset_m": 8.93,
+    "props_through_cabin": {},
+    "zombie_ground_offsets_m": [
+     6.73,
+     7.87,
+     9.35,
+     10.34,
+     10.97,
+     11.04,
+     10.52,
+     10.0,
+     8.78,
+     7.5,
+     7.55,
+     7.33
+    ],
+    "zombies_inside_trunks": 0
+   },
+   "zombies": {
+    "candidates_tried": 28,
+    "inside_trunks": 0,
+    "rejected": {
+     "off_navmesh": 0,
+     "out_of_bounds": 0,
+     "slope": 0,
+     "trunk": 4
+    },
+    "spawned": 24
+   }
+  },
+  "player_spawn": [
+   72.0,
+   8.99990081787109,
+   -75.0
+  ],
+  "save_ms": 173,
+  "seams": [
+   {
+    "axis": "x",
+    "gap_after_m": 0.0,
+    "gap_before_m": 0.0,
+    "max_step_after_m": 0.014,
+    "max_step_before_m": 0.023,
+    "seam": "a|b",
+    "vertices_adjusted": 661
+   },
+   {
+    "axis": "x",
+    "gap_after_m": 0.0,
+    "gap_before_m": 0.18,
+    "max_step_after_m": 0.0,
+    "max_step_before_m": 0.35,
+    "seam": "c|d",
+    "vertices_adjusted": 212
+   },
+   {
+    "axis": "z",
+    "gap_after_m": 0.0,
+    "gap_before_m": 0.0,
+    "max_step_after_m": 0.003,
+    "max_step_before_m": 0.35,
+    "seam": "a|c",
+    "vertices_adjusted": 776
+   },
+   {
+    "axis": "z",
+    "gap_after_m": 0.0,
+    "gap_before_m": 0.0,
+    "max_step_after_m": 0.016,
+    "max_step_before_m": 0.175,
+    "seam": "b|d",
+    "vertices_adjusted": 1069
+   }
+  ],
+  "total_ms": 11791,
+  "weld_ms": 112,
+  "zombie_spawns": [
+   [
+    113.97,
+    5.88,
+    -25.07
+   ],
+   [
+    -32.44,
+    7.15,
+    -117.82
+   ],
+   [
+    145.66,
+    12.1,
+    -86.95
+   ],
+   [
+    67.21,
+    3.12,
+    36.19
+   ],
+   [
+    34.14,
+    8.3,
+    -123.34
+   ],
+   [
+    -4.78,
+    7.16,
+    -80.33
+   ],
+   [
+    1.22,
+    6.81,
+    -122.03
+   ],
+   [
+    158.65,
+    6.83,
+    -36.35
+   ],
+   [
+    -31.06,
+    6.84,
+    -129.0
+   ],
+   [
+    -5.87,
+    7.24,
+    -96.9
+   ],
+   [
+    75.49,
+    7.62,
+    -108.67
+   ],
+   [
+    63.4,
+    13.86,
+    -175.88
+   ],
+   [
+    26.94,
+    6.52,
+    -112.59
+   ],
+   [
+    62.0,
+    7.91,
+    -17.75
+   ],
+   [
+    87.86,
+    7.23,
+    -6.88
+   ],
+   [
+    1.4,
+    6.66,
+    -108.5
+   ],
+   [
+    -3.93,
+    7.55,
+    -148.96
+   ],
+   [
+    59.05,
+    6.29,
+    -113.29
+   ],
+   [
+    117.2,
+    5.5,
+    -24.1
+   ],
+   [
+    96.01,
+    9.55,
+    -46.7
+   ],
+   [
+    32.07,
+    8.2,
+    21.96
+   ],
+   [
+    -1.38,
+    10.73,
+    17.61
+   ],
+   [
+    117.1,
+    7.55,
+    -0.32
+   ],
+   [
+    -4.09,
+    8.09,
+    -28.57
+   ]
+  ]
+ },
+ "seams": {
+  "raw": {
+   "engine": "Jolt Physics",
+   "seams": [
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "a|b"
+    },
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 21202,
+     "seam": "c|d"
+    },
+    {
+     "crossed": 40,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "a|c",
+     "stuck": 40
+    },
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "b|d"
+    }
+   ],
+   "variant": "raw"
+  },
+  "fixed": {
+   "engine": "Jolt Physics",
+   "seams": [
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "a|b"
+    },
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "c|d"
+    },
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "a|c"
+    },
+    {
+     "crossed": 80,
+     "crossings": 80,
+     "rays": 35200,
+     "rays_through_holes": 0,
+     "seam": "b|d"
+    }
+   ],
+   "variant": "fixed"
+  }
+ },
+ "nav": {
+  "naive_4096": {
+   "bake_ms": 806,
+   "cross_sector": {
+    "mean_query_ms": 2.71,
+    "pairs": 400,
+    "rate": 0.0,
+    "reached": 0
+   },
+   "edge_connection_margin": 0.25,
+   "edge_connections": 0,
+   "map_polygons": 18027,
+   "path_search_max_polygons": 4096,
+   "same_sector": {
+    "mean_query_ms": 1.05,
+    "pairs": 200,
+    "rate": 1.0,
+    "reached": 200
+   },
+   "variant": "naive"
+  },
+  "chunked_4096": {
+   "bake_ms": 0,
+   "cross_sector": {
+    "mean_query_ms": 2.22,
+    "pairs": 400,
+    "rate": 0.828,
+    "reached": 331
+   },
+   "edge_connection_margin": 0.25,
+   "edge_connections": 58,
+   "map_polygons": 18165,
+   "path_search_max_polygons": 4096,
+   "same_sector": {
+    "mean_query_ms": 1.23,
+    "pairs": 200,
+    "rate": 1.0,
+    "reached": 200
+   },
+   "variant": "chunked"
+  },
+  "chunked_16384": {
+   "bake_ms": 0,
+   "cross_sector": {
+    "mean_query_ms": 2.24,
+    "pairs": 400,
+    "rate": 1.0,
+    "reached": 400
+   },
+   "edge_connection_margin": 0.25,
+   "edge_connections": 58,
+   "map_polygons": 18165,
+   "path_search_max_polygons": 16384,
+   "same_sector": {
+    "mean_query_ms": 1.24,
+    "pairs": 200,
+    "rate": 1.0,
+    "reached": 200
+   },
+   "variant": "chunked"
+  }
+ },
+ "physics": {
+  "GodotPhysics3D|naive": {
+   "engine": "GodotPhysics3D",
+   "variant": "naive",
+   "runs": 3,
+   "ms_per_tick": 14.62,
+   "ms_p95": 18.86,
+   "first_tick_ms": 19.4,
+   "collider_setup_ms": 416,
+   "static_memory_mb": 161.0,
+   "static_bodies": 9044,
+   "shapes": 36,
+   "zombies": 40,
+   "zombies_stuck": 39,
+   "player_waypoints": 2,
+   "player_stuck": true
+  },
+  "GodotPhysics3D|tuned": {
+   "engine": "GodotPhysics3D",
+   "variant": "tuned",
+   "runs": 3,
+   "ms_per_tick": 10.73,
+   "ms_p95": 15.09,
+   "first_tick_ms": 8.2,
+   "collider_setup_ms": 150,
+   "static_memory_mb": 65.4,
+   "static_bodies": 133,
+   "shapes": 4258,
+   "zombies": 40,
+   "zombies_stuck": 0,
+   "player_waypoints": 7,
+   "player_stuck": false
+  },
+  "Jolt Physics|naive": {
+   "engine": "Jolt Physics",
+   "variant": "naive",
+   "runs": 3,
+   "ms_per_tick": 3.38,
+   "ms_p95": 4.59,
+   "first_tick_ms": 2.9,
+   "collider_setup_ms": 400,
+   "static_memory_mb": 142.7,
+   "static_bodies": 9044,
+   "shapes": 36,
+   "zombies": 40,
+   "zombies_stuck": 34,
+   "player_waypoints": 2,
+   "player_stuck": true
+  },
+  "Jolt Physics|tuned": {
+   "engine": "Jolt Physics",
+   "variant": "tuned",
+   "runs": 3,
+   "ms_per_tick": 1.95,
+   "ms_p95": 2.55,
+   "first_tick_ms": 0.7,
+   "collider_setup_ms": 155,
+   "static_memory_mb": 63.1,
+   "static_bodies": 133,
+   "shapes": 4258,
+   "zombies": 40,
+   "zombies_stuck": 0,
+   "player_waypoints": 7,
+   "player_stuck": false
+  }
+ },
+ "render": {
+  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "renderer": "gl_compatibility",
+  "resolution": [
+   1280,
+   720
+  ],
+  "views": 16,
+  "worlds": {
+   "fixed": {
+    "draw_calls": {
+     "max": 694,
+     "mean": 507,
+     "median": 521,
+     "min": 396
+    },
+    "load_ms": 218,
+    "mesh_instances": 20,
+    "multimesh_instances": 508,
+    "nodes": 4964,
+    "objects": {
+     "max": 694,
+     "mean": 507,
+     "median": 521,
+     "min": 396
+    },
+    "texture_memory_mb": 15.6,
+    "triangles": {
+     "max": 592020,
+     "mean": 407065,
+     "median": 407308,
+     "min": 293496
+    },
+    "video_memory_mb": 24.0,
+    "views": [
+     {
+      "draw_calls": 396,
+      "objects": 396,
+      "triangles": 364582,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 528,
+      "objects": 528,
+      "triangles": 522368,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 551,
+      "objects": 551,
+      "triangles": 509892,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 521,
+      "objects": 521,
+      "triangles": 419612,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 631,
+      "objects": 631,
+      "triangles": 461844,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 509,
+      "objects": 509,
+      "triangles": 307818,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 410,
+      "objects": 410,
+      "triangles": 365118,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 540,
+      "objects": 540,
+      "triangles": 407308,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 399,
+      "objects": 399,
+      "triangles": 347122,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 639,
+      "objects": 639,
+      "triangles": 461806,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 417,
+      "objects": 417,
+      "triangles": 296420,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 403,
+      "objects": 403,
+      "triangles": 304716,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 435,
+      "objects": 435,
+      "triangles": 293496,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 694,
+      "objects": 694,
+      "triangles": 512562,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 480,
+      "objects": 480,
+      "triangles": 346358,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 561,
+      "objects": 561,
+      "triangles": 592020,
+      "where": "forest"
+     }
+    ]
+   },
+   "raw": {
+    "draw_calls": {
+     "max": 10376,
+     "mean": 6610,
+     "median": 6638,
+     "min": 3915
+    },
+    "load_ms": 206,
+    "mesh_instances": 9060,
+    "multimesh_instances": 0,
+    "nodes": 9129,
+    "objects": {
+     "max": 15442,
+     "mean": 9365,
+     "median": 9374,
+     "min": 4975
+    },
+    "texture_memory_mb": 32.6,
+    "triangles": {
+     "max": 1732842,
+     "mean": 1242489,
+     "median": 1249712,
+     "min": 813546
+    },
+    "video_memory_mb": 42.1,
+    "views": [
+     {
+      "draw_calls": 3944,
+      "objects": 4975,
+      "triangles": 897726,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 6638,
+      "objects": 9374,
+      "triangles": 1385216,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 8112,
+      "objects": 11907,
+      "triangles": 1480334,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 6781,
+      "objects": 9595,
+      "triangles": 1308388,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 8970,
+      "objects": 13171,
+      "triangles": 1570078,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 6854,
+      "objects": 9482,
+      "triangles": 1249712,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 3915,
+      "objects": 5199,
+      "triangles": 813546,
+      "where": "cabin"
+     },
+     {
+      "draw_calls": 6063,
+      "objects": 8650,
+      "triangles": 1197052,
+      "where": "seam corner"
+     },
+     {
+      "draw_calls": 5262,
+      "objects": 6996,
+      "triangles": 1020012,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 8378,
+      "objects": 12199,
+      "triangles": 1506858,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 6051,
+      "objects": 8497,
+      "triangles": 1054244,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 4723,
+      "objects": 6634,
+      "triangles": 930982,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 5770,
+      "objects": 7709,
+      "triangles": 1064118,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 10376,
+      "objects": 15442,
+      "triangles": 1732842,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 7351,
+      "objects": 10890,
+      "triangles": 1210978,
+      "where": "forest"
+     },
+     {
+      "draw_calls": 6585,
+      "objects": 9127,
+      "triangles": 1457748,
+      "where": "forest"
+     }
+    ]
+   }
+  }
+ },
+ "selftest": [
+  {
+   "materials": 15,
+   "materials_missing_texture": [],
+   "ms": 2872,
+   "physics": "Jolt Physics",
+   "player_ground_gap_m": 0.0,
+   "player_on_floor": true,
+   "renderer": "forward_plus",
+   "world": "fixed",
+   "zombies": 24,
+   "zombies_with_path_to_player": 24
+  },
+  {
+   "materials": 32,
+   "materials_missing_texture": [
+    "M_PineBark",
+    "M_MossRock",
+    "M_PineBark",
+    "M_MossRock",
+    "M_PineBark",
+    "M_MossRock",
+    "M_PineBark",
+    "M_MossRock"
+   ],
+   "ms": 2854,
+   "physics": "Jolt Physics",
+   "player_ground_gap_m": 0.0,
+   "player_on_floor": false,
+   "renderer": "forward_plus",
+   "world": "raw",
+   "zombies": 12,
+   "zombies_with_path_to_player": 0
+  }
+ ],
+ "draco": true,
+ "builds": {
+  "web/index.wasm": 39514754,
+  "web/index.pck": 17499780,
+  "linux/DENNOS_forest.x86_64": 73519416,
+  "linux/DENNOS_forest.pck": 17499780,
+  "windows/DENNOS_forest.exe": 109268480,
+  "windows/DENNOS_forest.pck": 17499780
+ }
+}

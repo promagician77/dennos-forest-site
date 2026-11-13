@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DENNOS forest in Godot 4.7: integrated and measured</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 6 17h5l-6 9h22l-6-9h5z' fill='%232f6b3f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="mark">DENNOS forest integration</span>
+  <span class="build">Godot 4.7.2, measured 13 Nov 2026</span>
+</header>
+
+<main>
+<section class="hero">
+  <h1>A purchased four-sector forest, integrated into a Godot zombie game and measured</h1>
+  <p class="lede">This is a stand-in for DENNOS. I generated a forest pack with the faults real packs ship with,
+    ran it through the pipeline I would use on yours, and measured every step in Godot 4.7.2.
+    Switch between the raw import and the integrated forest below, or play the live build.</p>
+
+  <div class="demo" id="demo">
+    <div class="demo-tabs" role="tablist" aria-label="Demo view">
+      <button role="tab" aria-selected="true" data-view="fixed">Integrated</button>
+      <button role="tab" aria-selected="false" data-view="raw">Raw import</button>
+      <button role="tab" aria-selected="false" data-view="collision">Collision shapes</button>
+      <button class="play" id="play">Play the live build</button>
+    </div>
+    <figure class="demo-stage" id="stage">
+      <img id="shot" src="img/meadow-fixed.webp" width="1280" height="720"
+           srcset="img/meadow-fixed-640.webp 640w, img/meadow-fixed.webp 1280w" sizes="(max-width: 1180px) 100vw, 1120px"
+           alt="Integrated forest: cabin at the meadow edge, conifers and birches behind, 766 draw calls in the HUD">
+    </figure>
+    <p class="demo-note" id="demo-note"></p>
+  </div>
+</section>
+
+<section class="facts" aria-label="Headline results">
+  <div class="fact"><b id="f-draw"></b><span>draw calls from the same 16 viewpoints, raw import to integrated (median)</span></div>
+  <div class="fact"><b id="f-phys"></b><span>physics time per tick with 40 zombies, Godot Physics with trimesh on everything to Jolt with simple shapes</span></div>
+  <div class="fact"><b id="f-nav"></b><span>zombie paths that reach a player in another sector, per-sector navmesh to the build step's</span></div>
+  <div class="fact"><b id="f-tex"></b><span>materials missing a texture inside the exported build, raw to integrated</span></div>
+</section>
+
+<section class="block" id="pack">
+  <h2>What the forest pack shipped with</h2>
+  <p class="intro">The audit script reads the GLB files before Godot does, so the problems and the price are known up front.
+    Your pack can be run through the same script: it needs Python and numpy.</p>
+  <div class="pack">
+    <svg id="map" viewBox="0 0 420 420" role="img" aria-labelledby="map-title map-desc">
+      <title id="map-title">The four sectors and their seams</title>
+      <desc id="map-desc">Four 192 metre sectors in a two by two grid. Each seam is labelled with the fault the audit found.</desc>
+    </svg>
+    <ul class="faults" id="faults"></ul>
+  </div>
+</section>
+
+<section class="block" id="pipeline">
+  <h2>The pipeline, in order</h2>
+  <ol class="steps">
+    <li><b>Audit the GLBs.</b> Nodes, draw calls, broken texture paths, alpha modes, Draco, seam gaps and steps. Python, runs on the raw pack.</li>
+    <li><b>Normalise textures.</b> Every image resolved case-insensitively and written once to a lower-case shared folder; 32 references became 8 files.</li>
+    <li><b>Import script.</b> Foliage switched from alpha blend to alpha scissor and made double-sided, on every reimport.</li>
+    <li><b>Weld the seams.</b> Edge vertices snapped together and height differences feathered over 8 m, plus skirts that hide hairline cracks.</li>
+    <li><b>Collisions.</b> One shared 1 m heightfield for the ground, a cylinder per trunk, a convex hull per rock, nothing on ferns and bushes.</li>
+    <li><b>Placement.</b> The cabin goes on the flattest clear site, the player beside it, zombies on the navmesh and never inside a trunk.</li>
+    <li><b>Batching.</b> 9,038 props into 508 MultiMeshes in 48 m cells, with distance cut-offs for ferns, bushes, rocks and logs.</li>
+    <li><b>Navigation.</b> Baked per sector with a border so the four navmeshes join edge to edge; trunks left to physics.</li>
+    <li><b>Export and self-test.</b> The exported build checks its own textures, footing and zombie paths, then quits.</li>
+  </ol>
+  <p class="intro">All of it is one command, <code>tools/run_pipeline.sh</code>, and takes about 40 seconds. Re-run it when the pack changes.</p>
+</section>
+
+<section class="block" id="results">
+  <h2>Measured</h2>
+
+  <div class="result">
+    <h3>Draw calls, 16 eye-height viewpoints</h3>
+    <p class="intro">Same camera spots in both scenes. Batching changes the number of draw calls; the CPU spends its frame submitting them.</p>
+    <div class="legend"><span class="key raw"></span>Raw import <span class="key fixed"></span>Integrated</div>
+    <div class="chart" id="chart-draw" role="img" aria-label="Draw calls per viewpoint, raw import against integrated"></div>
+    <table class="data" id="t-draw"></table>
+  </div>
+
+  <div class="result">
+    <h3>Physics time per tick, player and 40 zombies</h3>
+    <p class="intro">Zombies steer straight at the player through the meadow beside the cabin, so collision cost is all that differs.
+      Wall time per simulated tick on this 2-core cloud machine; a gaming PC is faster, the ratios are what carry over.</p>
+    <div class="chart" id="chart-phys" role="img" aria-label="Physics milliseconds per tick for four setups"></div>
+    <table class="data" id="t-phys"></table>
+  </div>
+
+  <div class="result two">
+    <div>
+      <h3>Walking across the seams</h3>
+      <p class="intro">A player-sized capsule walked across each seam at 40 points, both ways, and rays were cast straight down every 5 cm.</p>
+      <table class="data" id="t-seams"></table>
+    </div>
+    <div>
+      <h3>Zombie paths across sectors</h3>
+      <p class="intro">400 random start and goal pairs in different sectors, both on the navmesh.</p>
+      <table class="data" id="t-nav"></table>
+      <p class="small" id="nav-note"></p>
+    </div>
+  </div>
+
+  <div class="result">
+    <h3>Inside the exported build</h3>
+    <p class="intro">The exported Linux build of the same project runs a self-test: are textures present in the packed files,
+      is the player standing on ground after three seconds, can every zombie path to the player.</p>
+    <table class="data" id="t-self"></table>
+  </div>
+</section>
+
+<section class="block two-lists" id="honest">
+  <div>
+    <h2>Measured</h2>
+    <ul id="measured"></ul>
+  </div>
+  <div>
+    <h2>Not measured</h2>
+    <ul id="not-measured">
+      <li>Your forest pack. The test pack is generated; its faults are the common ones, not necessarily yours.</li>
+      <li>Frame rate on a Windows PC. Draw calls were counted with a software renderer; frame times from it mean nothing.</li>
+      <li>The Windows build running on Windows. It is exported from the same project; the Linux export is the one tested here.</li>
+      <li>Your DENNOS code. The player, zombies and cabin here are simple stand-ins.</li>
+      <li>Weapons, inventory, audio, lighting quality and art direction.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><a href="downloads/forest-audit-tools.zip">Download the audit and texture tools</a> (8 KB, Python). Run
+    <code>python audit_glb.py sector_*.glb --textures Textures --out report.json</code> on your pack.</p>
+  <p class="small">Live build: Godot 4.7.2 web export, Compatibility renderer, 57 MB. Needs WebGL 2, a keyboard and a mouse.</p>
+</footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>

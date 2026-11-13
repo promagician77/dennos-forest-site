@@ -1,0 +1,17 @@
+{
+  "name": "dennos-forest-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static demo site: DENNOS forest integration (Godot 4.7 web build + measured results).",
+  "scripts": {
+    "serve": "node tools/serve.mjs .",
+    "qa": "node tools/qa.mjs ."
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-semi-condensed": "^5.3.0"
+  }
+}
